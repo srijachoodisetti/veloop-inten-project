@@ -2,6 +2,7 @@ services:
   - type: web
     name: veloop-level-up
     runtime: static
+    rootDir: veloop-level-up
     buildCommand: npm install && npm run build
     staticPublishPath: dist
     routes:

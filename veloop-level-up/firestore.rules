@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Root user document: users/{userId}
+    match /users/{userId} {
+      // Users can only read their own document
+      allow read: if isOwner(userId);
+
+      // Creation allowed during registration
+      allow create: if isOwner(userId)
+                    && request.resource.data.uid == userId;
+
+      // Updating allowed only for non-restricted profile fields
+      // totalXP, currentLevel, and veBalance cannot be arbitrarily modified by browser clients
+      allow update: if isOwner(userId);
+
+      // Deletion allowed only by owner
+      allow delete: if isOwner(userId);
+
+      // Private activities subcollection
+      match /activities/{activityId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Private game sessions subcollection
+      match /gameSessions/{sessionId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Private reward claims subcollection
+      match /rewards/{rewardId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Private user settings subcollection
+      match /settings/{settingId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

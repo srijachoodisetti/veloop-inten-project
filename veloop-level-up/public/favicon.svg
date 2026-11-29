@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Rounded dark navy / slate container matching VELOOP design -->
+  <rect width="64" height="64" rx="18" fill="#20253d" />
+  <!-- Clean bold golden V -->
+  <path d="M16.5 18 H24.8 L32 35.8 L39.2 18 H47.5 L34.5 46 H29.5 Z" fill="#f5b83d" />
+</svg>

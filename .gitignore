@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+veloop-level-up/node_modules/
+
+# Production build outputs
+dist/
+veloop-level-up/dist/
+dist-ssr/
+
+# Environment files
+*.local
+.env.local
+.env.*.local
+veloop-level-up/.env.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
